@@ -11,20 +11,7 @@ use gtk4::{
 use super::main_screen::{ build_main_screen };
 
 const ZEVEN_CODE_APP_ID: &'static str = "org.zeven.code";
-const DEFAULT_CSS:       &'static str = "
-  window { 
-    background-color: rgba(20, 20, 20, 1);
-  }
-
-  gutter {
-    min-width: 48px;
-  }
-
-  textview {
-    font-family: \"JetBrains Mono\";
-    font-size: 14px;
-  }
-";
+const CSS_TEMPLATE:      &'static str = include_str!("css_template.css");
 
 pub fn build_app() -> Application {
   let app = Application::builder()
@@ -35,7 +22,7 @@ pub fn build_app() -> Application {
     let main = build_main_screen();
 
     let provider = CssProvider::new();
-    provider.load_from_data(DEFAULT_CSS);
+    provider.load_from_data(CSS_TEMPLATE);
     gtk4::style_context_add_provider_for_display(
       &gtk4::gdk::Display::default().expect("Error initializing GdkDisplay"),
       &provider,

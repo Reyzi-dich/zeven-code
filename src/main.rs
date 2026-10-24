@@ -3,6 +3,8 @@ mod editor;
 mod file_tree;
 mod main_screen;
 
+mod config;
+
 use gtk4 as gtk;
 
 use gtk::prelude::*;

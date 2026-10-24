@@ -1,0 +1,12 @@
+window { 
+  background-color: rgba(20, 20, 20, 1);
+}
+
+gutter {
+  min-width: 48px;
+}
+
+textview {
+  font-family: "JetBrains Mono";
+  font-size: 14px;
+}
