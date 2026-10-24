@@ -134,7 +134,7 @@ impl Validatble for Theme {
 }
 
 impl Theme {
-  fn new(
+  pub fn new(
     background_color: Color,
     accent_color:     Color,
     font_family:      Font,
@@ -154,7 +154,7 @@ impl Theme {
     Ok(theme)
   }
 
-  fn to_css(&self) -> Css {
+  pub fn to_css(&self) -> Css {
     let template = CSS_TEMPLATE;
     let prefix = format!("
     window {{
