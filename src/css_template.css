@@ -1,5 +1,5 @@
-window { 
-  background-color: rgba(20, 20, 20, 1);
+window {
+  background-color: var(--window-backgound-color, rgba(20, 20, 20, 1));
 }
 
 gutter {
@@ -7,6 +7,6 @@ gutter {
 }
 
 textview {
-  font-family: "JetBrains Mono";
-  font-size: 14px;
+  font-family: var(--editor-font-family, "JetBrains Mono");
+  font-size: var(--editor-font-size, 14px);
 }

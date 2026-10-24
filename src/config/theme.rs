@@ -1,8 +1,10 @@
 use std::sync::OnceLock;
+use std::fmt;
 
 use regex::Regex;
 
 use super::traits::Validatble;
+use crate::app::CSS_TEMPLATE;
 
 /*
   ? Почему цвета указываются в строке?
@@ -14,6 +16,32 @@ use super::traits::Validatble;
 pub struct Color(String);
 pub struct Font(String);
 pub struct FontSize(u32);
+
+pub struct Css(String);
+
+impl fmt::Display for Color {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    write!(f, "{}", self.0)
+  }
+}
+
+impl fmt::Display for Font {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    write!(f, "{}", self.0)
+  }
+}
+
+impl fmt::Display for FontSize {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    write!(f, "{}", self.0)
+  }
+}
+
+impl fmt::Display for Css {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    write!(f, "{}", self.0)
+  }
+}
 
 pub enum EditorTheme {
   Path(String)
@@ -94,5 +122,21 @@ impl Theme {
     theme.is_valid()?;
 
     Ok(theme)
+  }
+
+  fn to_css(&self) -> Css {
+    let template = CSS_TEMPLATE;
+    let prefix = format!("
+    :root {{
+      --window-backgound-color: {}; 
+      --editor-font-family: {};
+      --editor-font-size: {};
+    }}",
+      self.background_color,
+      self.font_family,
+      self.font_size
+    );
+
+    Css(format!("{prefix}{template}"))
   }
 }

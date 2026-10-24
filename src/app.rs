@@ -11,7 +11,7 @@ use gtk4::{
 use super::main_screen::{ build_main_screen };
 
 const ZEVEN_CODE_APP_ID: &'static str = "org.zeven.code";
-const CSS_TEMPLATE:      &'static str = include_str!("css_template.css");
+pub const CSS_TEMPLATE:      &'static str = include_str!("css_template.css");
 
 pub fn build_app() -> Application {
   let app = Application::builder()
