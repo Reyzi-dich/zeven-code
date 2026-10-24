@@ -71,7 +71,7 @@ impl FontSize {
 
 #[derive(Debug, Clone)]
 pub enum EditorTheme {
-  Path(String)
+  Name(String)
 }
 
 #[derive(Debug, Clone)]
@@ -243,7 +243,7 @@ mod test {
     let invalid_color = Color::new("invalid-color");
     let font          = Font::new("Sans");
     let font_size     = FontSize::new(14);
-    let editor_theme  = EditorTheme::Path("some/path".to_string());
+    let editor_theme  = EditorTheme::Name("cobalt".to_string());
 
     // -- Тема с валидными цветами
     let valid_theme = Theme {
