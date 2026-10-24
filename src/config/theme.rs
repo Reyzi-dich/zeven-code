@@ -66,13 +66,14 @@ impl Validatble for Color {
   fn is_valid(&self) -> Result<(), Self::Error> {
     // -- Используем OnceLock чтобы 
     //    не перекомпилировать одни и теже регулярки заново
-    static RE: OnceLock<Regex> = OnceLock::new();
-    let hex_regex: &'static Regex = RE.get_or_init(|| {
-        Regex::new(r"^#([A-Fa-f0-9]{3,4}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$").unwrap()
+    static HEX_RE: OnceLock<Regex> = OnceLock::new();
+    let hex_regex: &'static Regex = HEX_RE.get_or_init(|| {
+      Regex::new(r"^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{4}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$").unwrap()
     });
 
-    let rgb_regex: &'static Regex = RE.get_or_init(|| {
-        Regex::new(r"^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(?:,\s*[\d.]+)?\s*\)$").unwrap()
+    static RGB_RE: OnceLock<Regex> = OnceLock::new();
+    let rgb_regex: &'static Regex = RGB_RE.get_or_init(|| {
+      Regex::new(r"^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(?:,\s*[\d.]+)?\s*\)$").unwrap()
     });
 
     // -- Убераем шелуху из строки
