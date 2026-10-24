@@ -137,7 +137,7 @@ impl Theme {
   fn to_css(&self) -> Css {
     let template = CSS_TEMPLATE;
     let prefix = format!("
-    :root {{
+    window {{
       --window-backgound-color: {}; 
       --editor-font-family: {};
       --editor-font-size: {};
