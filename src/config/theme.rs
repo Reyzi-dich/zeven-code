@@ -49,6 +49,26 @@ impl fmt::Display for Css {
   }
 }
 
+impl Color {
+  pub fn new(string: impl Into<String>) -> Self {
+    let string = string.into().trim().to_owned();
+    Self(string)
+  }
+}
+
+impl Font {
+  pub fn new(string: impl Into<String>) -> Self {
+    let string = string.into().trim().to_owned();
+    Self(string)
+  }
+}
+
+impl FontSize {
+  pub fn new(size: u32) -> Self {
+    Self(size)
+  }
+}
+
 #[derive(Debug, Clone)]
 pub enum EditorTheme {
   Path(String)
@@ -168,7 +188,7 @@ mod test {
     ];
 
     for case in valid_cases {
-      let color = Color(case.to_string());
+      let color = Color::new(case);
       assert!(
         color.is_valid().is_ok(),
         "The HEX color '{}' was expected to be valid",
@@ -208,7 +228,7 @@ mod test {
     ];
 
     for case in invalid_cases {
-      let color = Color(case.to_string());
+      let color = Color::new(case);
       assert!(
         color.is_valid().is_err(),
         "The string '{}' was expected to fail validation",
@@ -219,10 +239,10 @@ mod test {
 
   #[test]
   fn test_theme_validation() {
-    let valid_color   = Color("#ff0000".to_string());
-    let invalid_color = Color("invalid-color".to_string());
-    let font          = Font("Sans".to_string());
-    let font_size     = FontSize(14);
+    let valid_color   = Color::new("#ff0000");
+    let invalid_color = Color::new("invalid-color");
+    let font          = Font::new("Sans");
+    let font_size     = FontSize::new(14);
     let editor_theme  = EditorTheme::Path("some/path".to_string());
 
     // -- Тема с валидными цветами
