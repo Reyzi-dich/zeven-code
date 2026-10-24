@@ -23,7 +23,7 @@ pub fn build_editor() -> ScrolledWindow {
   let buffer = Buffer::with_language(rust_lang.as_ref().unwrap());
 
   let scheme_manager = StyleSchemeManager::new();
-  if let Some(scheme) = scheme_manager.scheme("solarized-dark") {
+  if let Some(scheme) = scheme_manager.scheme("cobalt") {
     buffer.set_style_scheme(Some(&scheme));
   }
 
