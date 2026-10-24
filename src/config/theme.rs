@@ -171,6 +171,18 @@ impl Theme {
   }
 }
 
+impl Default for Theme {
+  fn default() -> Self {
+    Self {
+      background_color: Color::new("rgb(20, 20, 20)"),
+      accent_color:     Color::new("rgb(255, 180, 60)"),
+      font_family:      Font::new("JetBrains Mono"),
+      font_size:        FontSize::new(14),
+      editor_theme:     EditorTheme::Name("cobalt".to_string())
+    }
+  }
+}
+
 #[cfg(test)]
 mod test {
   use super::*;
