@@ -1,3 +1,4 @@
+mod state;
 mod app;
 mod editor;
 mod file_tree;
