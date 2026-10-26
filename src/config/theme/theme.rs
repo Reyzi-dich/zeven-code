@@ -65,7 +65,7 @@ impl Theme {
     let template = CSS_TEMPLATE;
     let prefix = format!("
     window {{
-      --window-backgound-color: {}; 
+      --window-background-color: {}; 
       --editor-font-family: {};
       --editor-font-size: {};
     }}",

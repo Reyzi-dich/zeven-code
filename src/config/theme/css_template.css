@@ -1,5 +1,5 @@
 window {
-  background-color: var(--window-backgound-color, rgba(20, 20, 20, 1));
+  background-color: var(--window-background-color, rgba(20, 20, 20, 1));
 }
 
 gutter {
