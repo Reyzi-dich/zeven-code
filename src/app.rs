@@ -11,7 +11,6 @@ use super::main_screen::{ build_main_screen };
 use super::state::{ AppContext };
 
 const ZEVEN_CODE_APP_ID: &'static str = "org.zeven.code";
-pub const CSS_TEMPLATE:  &'static str = include_str!("css_template.css");
 
 pub fn build_app() -> Application {
   let app = Application::builder()

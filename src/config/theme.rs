@@ -4,7 +4,8 @@ use std::fmt;
 use regex::Regex;
 
 use super::traits::Validatble;
-use crate::app::CSS_TEMPLATE;
+
+const CSS_TEMPLATE:  &'static str = include_str!("../css_template.css");
 
 /*
   ? Почему цвета указываются в строке?
