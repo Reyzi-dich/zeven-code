@@ -1,4 +1,4 @@
-use crate::config::traits::Validatble;
+use crate::config::traits::Validatable;
 use super::*;
 
 #[test]

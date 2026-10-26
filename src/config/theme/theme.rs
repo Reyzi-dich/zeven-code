@@ -1,4 +1,4 @@
-use crate::config::traits::Validatble;
+use crate::config::traits::Validatable;
 
 use super::{
   Color,
@@ -24,7 +24,7 @@ pub struct Theme {
   editor_theme:     EditorTheme
 }
 
-impl Validatble for Theme {
+impl Validatable for Theme {
   type Error = ThemeError;
 
   fn is_valid(&self) -> Result<(), Self::Error> {

@@ -3,7 +3,7 @@ use std::sync::OnceLock;
 
 use regex::Regex;
 
-use crate::config::traits::Validatble;
+use crate::config::traits::Validatable;
 
 /*
   ? Почему цвета указываются в строке?
@@ -77,8 +77,8 @@ impl FontSize {
   }
 }
 
-// -- Validatbles
-impl Validatble for Color {
+// -- Validatables
+impl Validatable for Color {
   type Error = ();
 
   fn is_valid(&self) -> Result<(), Self::Error> {
