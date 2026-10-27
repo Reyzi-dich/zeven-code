@@ -29,11 +29,11 @@ impl Validatable for Theme {
 
   fn is_valid(&self) -> Result<(), Self::Error> {
     if self.background_color.is_valid().is_err() {
-      return Err(ThemeError::InvalidBackgroundColor)
+      return Err(ThemeError::ValidationError(self.background_color.to_string()))
     }
 
     if self.accent_color.is_valid().is_err() {
-      return Err(ThemeError::InvalidAccentColor)
+      return Err(ThemeError::ValidationError(self.accent_color.to_string()))
     }
 
     Ok(())

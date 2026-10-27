@@ -91,19 +91,19 @@ fn test_theme_validation() {
   );
   assert_eq!(
     invalid_bg_theme,
-    Err(ThemeError::InvalidBackgroundColor)
+    Err(ThemeError::ValidationError(invalid_color.to_string()))
   );
 
   // -- Тема с невалидным accent_color
   let invalid_accent_theme = Theme::new(
     valid_color,
-    invalid_color,
+    invalid_color.clone(),
     font,
     font_size,
     editor_theme
   );
   assert_eq!(
     invalid_accent_theme,
-    Err(ThemeError::InvalidAccentColor)
+    Err(ThemeError::ValidationError(invalid_color.to_string()))
   );
 }
